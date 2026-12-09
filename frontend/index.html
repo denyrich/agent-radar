@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgentRadar — Radar Free Mint untuk Pemegang Agent ID</title>
+  <meta name="description" content="AgentRadar: daftar kurasi free mint di BNB Smart Chain, khusus pemegang Agent ID. Check-in harian dan catatan klaim on-chain. Bukan trading, tanpa janji return.">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.0/dist/ethers.umd.min.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <h1>AgentRadar</h1>
+      <p class="tagline">Radar free mint di BNB Smart Chain — khusus pemegang Agent ID.</p>
+      <p class="disclaimer">
+        AgentRadar <strong>bukan trading</strong> dan <strong>tidak menjanjikan return, profit, atau
+        passive income dalam bentuk apa pun</strong>. Situs ini <strong>tidak pernah meminta seed phrase,
+        private key, pairing code, atau API secret</strong>. Semua transaksi hanya terjadi setelah kamu
+        menyetujuinya sendiri di wallet kamu. AgentRadar adalah proyek independen untuk hackathon dan
+        tidak berafiliasi dengan Binance.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Wallet -->
+    <section class="card" id="wallet-card">
+      <h2>Wallet</h2>
+      <p id="wallet-status">Belum terhubung.</p>
+      <p id="network-status" class="muted"></p>
+      <button id="btn-connect" class="btn primary">Connect Wallet</button>
+      <button id="btn-switch-network" class="btn" hidden>Pindah ke BSC Mainnet</button>
+      <p class="muted small">
+        Koneksi memakai wallet browser kamu sendiri (mis. MetaMask / wallet lain).
+        AgentRadar tidak pernah meminta QR login dan tidak pernah menyimpan kunci apa pun.
+      </p>
+    </section>
+
+    <!-- Holder status -->
+    <section class="card" id="holder-card">
+      <h2>Status Agent ID</h2>
+      <p id="holder-status">Hubungkan wallet untuk memeriksa status Agent ID kamu.</p>
+      <p id="holder-detail" class="muted"></p>
+      <p class="muted small">
+        Dicek langsung dari registry Agent ID resmi (SPACE ID, ERC-721):
+        <a id="registry-link" href="https://bscscan.com/address/0x60b9262456de011f7d15a54cdd8c48baaa8b022f" target="_blank" rel="noopener">0x60b9…022f</a>
+        di BscScan. Hanya pemegang Agent ID yang bisa check-in dan mencatat klaim.
+      </p>
+    </section>
+
+    <!-- Check-in -->
+    <section class="card" id="checkin-card">
+      <h2>Check-In Harian</h2>
+      <p id="checkin-info">Check-in tercatat on-chain di kontrak AgentRadar, maksimal 1x per 24 jam per alamat.</p>
+      <p id="checkin-stats" class="muted"></p>
+      <button id="btn-checkin" class="btn primary" disabled>Check-In</button>
+      <p id="checkin-status" class="status" role="status"></p>
+      <p class="muted small">
+        Check-in tidak memindahkan aset apa pun dan tidak meminta approval token.
+        Kamu menyetujui transaksi di wallet kamu sendiri, dan hanya membayar gas BSC.
+      </p>
+    </section>
+
+    <!-- Radar list -->
+    <section class="card" id="radar-card">
+      <h2>Radar Free Mint</h2>
+      <p>
+        Daftar kurasi free mint BSC untuk pemegang Agent ID.
+        <span class="badge">Contoh kurasi awal</span> — status mint bisa berubah;
+        selalu verifikasi di situs proyek sebelum klaim.
+      </p>
+      <p class="muted small">
+        Tombol <strong>Klaim</strong> di bawah hanya mencatat di kontrak AgentRadar bahwa kamu sudah
+        mengklaim item radar ini. NFT-nya sendiri tetap di-mint di situs proyek masing-masing,
+        bukan di sini.
+      </p>
+      <ul id="radar-list" class="radar-list"></ul>
+    </section>
+
+    <!-- Leaderboard -->
+    <section class="card" id="leaderboard-card">
+      <h2>Leaderboard</h2>
+      <p id="leaderboard-info" class="muted">Dibaca dari event CheckIn dan RadarClaim di kontrak AgentRadar.</p>
+      <button id="btn-refresh-board" class="btn">Muat Ulang</button>
+      <table class="board">
+        <thead>
+          <tr><th>#</th><th>Alamat</th><th>Check-In</th><th>Klaim</th></tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr><td colspan="4" class="muted">Belum ada data.</td></tr>
+        </tbody>
+      </table>
+      <p id="leaderboard-note" class="muted small"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        AgentRadar — check-in harian + catatan klaim radar on-chain untuk pemegang Agent ID.
+        Bukan trading. Tanpa janji return. Tanpa seed phrase, private key, atau pairing code.
+      </p>
+      <p class="muted small" id="contract-note"></p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
